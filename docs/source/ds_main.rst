@@ -55,6 +55,14 @@ State Properties
 - :attr:`state.gyro` - Gyroscope data (Pitch, Yaw, Roll)
 - :attr:`state.accelerometer` - Accelerometer data (X, Y, Z)
 
+Motion sensor values
+--------------------
+``state.gyro`` (``Pitch``, ``Yaw``, ``Roll``) and ``state.accelerometer``
+(``X``, ``Y``, ``Z``) contain raw signed 16-bit readings from the controller.
+The ``gyro_changed`` and ``accelerometer_changed`` events pass on the same
+raw values. pydualsense does not apply calibration or convert the readings
+into physical units such as degrees per second or g.
+
 Event System
 -----------
 The controller provides an event-based system for monitoring input changes:
