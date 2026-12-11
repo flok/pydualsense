@@ -51,11 +51,14 @@ def cross_pressed(state):
 ds = pydualsense() # open controller
 ds.init() # initialize controller
 
-ds.cross_pressed += cross_pressed
-ds.light.setColorI(255,0,0) # set touchpad color to red
-ds.triggerL.setMode(TriggerModes.Rigid)
-ds.triggerL.setForce(1, 255)
-ds.close() # closing the controller
+try:
+    ds.cross_pressed += cross_pressed
+    ds.light.setColorI(255, 0, 0)  # Set the touchpad color to red.
+    ds.triggerL.setMode(TriggerModes.Rigid)
+    ds.triggerL.setForce(1, 255)
+    input("Press Cross on the controller to see its state. Press Enter to exit.")
+finally:
+    ds.close()
 ```
 
 See [examples](https://github.com/flok/pydualsense/tree/master/examples) or [examples docs](https://flok.github.io/pydualsense/examples.html) folder for some more ideas
